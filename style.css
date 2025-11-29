@@ -1,0 +1,304 @@
+:root {
+    --bg-color: #ffffff;
+    --text-color: #000000;
+    --border-color: #000000;
+    --needs-bg: #ffebee;
+    --needs-border: #d32f2f;
+    --offers-bg: #e8f5e9;
+    --offers-border: #388e3c;
+    --donate-bg: #f3e5f5;
+    --donate-border: #7b1fa2;
+    --emergency-bg: #ffebee;
+    --emergency-border: #b71c1c;
+    --btn-bg: #eee;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.5;
+}
+
+header {
+    padding: 10px 15px;
+    border-bottom: 2px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.lite-badge {
+    font-size: 0.8rem;
+    font-weight: normal;
+    background: #000;
+    color: #fff;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+#connection-status {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.status-online {
+    color: green;
+}
+
+.status-offline {
+    color: red;
+}
+
+.tabs {
+    display: flex;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    background: none;
+    border: none;
+    cursor: pointer;
+    border-bottom: 4px solid transparent;
+}
+
+.tab-btn.active {
+    background: #f0f0f0;
+}
+
+#tab-needs.active {
+    border-bottom-color: var(--needs-border);
+}
+
+#tab-offers.active {
+    border-bottom-color: var(--offers-border);
+}
+
+#tab-donate.active {
+    border-bottom-color: var(--donate-border);
+}
+
+#tab-emergency.active {
+    border-bottom-color: var(--emergency-border);
+}
+
+.controls {
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+}
+
+#search-input {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 0;
+}
+
+#list-container {
+    padding: 10px;
+}
+
+.card {
+    border: 2px solid var(--border-color);
+    padding: 15px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card.needs {
+    background: var(--needs-bg);
+    border-color: var(--needs-border);
+}
+
+.card.offers {
+    background: var(--offers-bg);
+    border-color: var(--offers-border);
+}
+
+.card.donate {
+    background: var(--donate-bg);
+    border-color: var(--donate-border);
+    display: block;
+}
+
+.card.emergency {
+    background: var(--emergency-bg);
+    border-color: var(--emergency-border);
+}
+
+/* Rescue Highlight Animation */
+@keyframes flash-border {
+    0% {
+        border-color: red;
+        box-shadow: 0 0 5px red;
+    }
+
+    50% {
+        border-color: darkred;
+        box-shadow: 0 0 15px red;
+    }
+
+    100% {
+        border-color: red;
+        box-shadow: 0 0 5px red;
+    }
+}
+
+.card.rescue-highlight {
+    border: 3px solid red;
+    animation: flash-border 1.5s infinite;
+}
+
+.card-info {
+    flex: 1;
+    padding-right: 10px;
+}
+
+.item-name {
+    font-weight: 900;
+    font-size: 1.1rem;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.item-location {
+    font-size: 0.95rem;
+}
+
+.call-btn {
+    display: inline-block;
+    background: #000;
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 20px;
+    font-weight: bold;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-left: 5px;
+}
+
+.whatsapp-btn {
+    display: inline-block;
+    background: #25D366;
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 15px;
+    font-weight: bold;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-left: 5px;
+    font-size: 0.9rem;
+}
+
+.tag {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-right: 5px;
+    background: #333;
+    color: #fff;
+}
+
+.tag.rescue {
+    background: #d32f2f;
+}
+
+.tag.boat {
+    background: #0277bd;
+}
+
+.loading {
+    text-align: center;
+    padding: 20px;
+    font-style: italic;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.8rem;
+    color: #666;
+    border-top: 1px solid #eee;
+}
+
+/* Donation Specific Styles */
+.warning-banner {
+    background: #fff3cd;
+    color: #856404;
+    padding: 10px;
+    border: 1px solid #ffeeba;
+    margin-bottom: 15px;
+    font-weight: bold;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.account-number {
+    font-family: monospace;
+    font-size: 1.3rem;
+    font-weight: bold;
+    display: block;
+    margin: 8px 0;
+    letter-spacing: 1px;
+}
+
+.copy-btn,
+.visit-btn {
+    display: inline-block;
+    background: var(--donate-border);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    margin-top: 5px;
+}
+
+.visit-btn {
+    background: #000;
+}
+
+.toast {
+    visibility: visible;
+    min-width: 250px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 4px;
+    padding: 16px;
+    position: fixed;
+    z-index: 1;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%);
+    opacity: 1;
+    transition: opacity 0.3s;
+}
+
+.toast.hidden {
+    visibility: hidden;
+    opacity: 0;
+}

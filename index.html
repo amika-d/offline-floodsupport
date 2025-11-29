@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flood Relief (Lite)</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="manifest"
+        href="data:application/json;base64,ewogICJuYW1lIjogIkZsb29kIFJlbGllZiAoTGl0ZSkiLAogICJzaG9ydF9uYW1lIjogIkZsb29kUmVsaWVmIiwKICAic3RhcnRfdXJsIjogIi4vIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjZmZmZmZmIiwKICAidGhlbWVfY29sb3IiOiAiI2ZmZmZmZiIsCiAgImljb25zIjogW10KfQ==">
+</head>
+
+<body>
+    <header>
+        <h1>🇱🇰 Flood Relief <span class="lite-badge">(Lite Mode)</span></h1>
+        <div id="connection-status" class="status-online">Online</div>
+    </header>
+
+    <nav class="tabs">
+        <button id="tab-needs" class="tab-btn active" onclick="switchTab('needs')">Needs</button>
+        <button id="tab-offers" class="tab-btn" onclick="switchTab('offers')">Offers</button>
+        <button id="tab-donate" class="tab-btn" onclick="switchTab('donate')">❤ Donate</button>
+        <button id="tab-emergency" class="tab-btn" onclick="switchTab('emergency')">📞 Emergency</button>
+    </nav>
+
+    <div class="controls">
+        <input type="text" id="search-input" placeholder="Search items or locations..." onkeyup="filterList()">
+    </div>
+
+    <main id="list-container">
+        <div class="loading">Loading data...</div>
+    </main>
+
+    <footer>
+        <div id="last-updated">Last updated: Never</div>
+    </footer>
+
+    <div id="toast" class="toast hidden">Account Copied! Paste in your Banking App.</div>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(reg => console.log('SW registered', reg))
+                .catch(err => console.error('SW failed', err));
+        }
+    </script>
+</body>
+
+</html>
